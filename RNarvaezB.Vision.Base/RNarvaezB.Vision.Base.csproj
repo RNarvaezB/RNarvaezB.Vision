@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Platforms>AnyCPU;x64</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RNarvaezB.Vision.Interfaces\RNarvaezB.Vision.Interfaces.csproj" />
+    <ProjectReference Include="..\RNarvaezB.Vision.Settings\RNarvaezB.Vision.Settings.csproj" />
+  </ItemGroup>
+
+</Project>

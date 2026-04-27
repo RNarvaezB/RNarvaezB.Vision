@@ -101,10 +101,10 @@ namespace RNarvaezB.Vision.Settings
 
     public class StateMachineSettings
     {
-        public int id        { get; set; } = 0;
-        public int reconnect { get; set; } = 0;
-        public int interval  { get; set; } = 1;
-        public int milisec   { get; set; } = 100;
+        public int id           { get; set; } = 0;
+        public int reconnect    { get; set; } = 0;
+        public int timerElapsed { get; set; } = 1000;
+        public int stateDelay   { get; set; } = 100;
 
         public string token { get; set; } = "";
     }
@@ -126,12 +126,12 @@ namespace RNarvaezB.Vision.Settings
         public string token { get; set; } = "";
     }
 
-    public class ConfigsManager
+    public class SettingsManager
     {
         public Dictionary<string, Dictionary<string, Dictionary<string, string>>> GeneralSettingsToken = new Dictionary<string, Dictionary<string, Dictionary<string, string>>>();
         public Dictionary<string, Dictionary<string, Dictionary<string, string>>> GeneralSettingsID    = new Dictionary<string, Dictionary<string, Dictionary<string, string>>>();
 
-        public ConfigsManager()
+        public SettingsManager()
         {
             GeneralSection generalSection = (GeneralSection)ConfigurationManager.GetSection("GeneralSettings");
 
@@ -316,11 +316,11 @@ namespace RNarvaezB.Vision.Settings
                 string sid = i.ToString();
                 allStateMachinesSettings.Add(new StateMachineSettings
                 {
-                    id        = Convert.ToInt32(GeneralSettingsID["StateMachines"][sid]["ID"]),
-                    reconnect = Convert.ToInt32(GeneralSettingsID["StateMachines"][sid]["Reconexion"]),
-                    interval  = Convert.ToInt32(GeneralSettingsID["StateMachines"][sid]["Intervalo"]),
-                    token     = GeneralSettingsID["StateMachines"][sid]["Token"],
-                    milisec   = Convert.ToInt32(GeneralSettingsID["StateMachines"][sid]["Milisegundos"])
+                    id           = Convert.ToInt32(GeneralSettingsID["StateMachines"][sid]["ID"]),
+                    reconnect    = Convert.ToInt32(GeneralSettingsID["StateMachines"][sid]["Reconexion"]),
+                    timerElapsed = Convert.ToInt32(GeneralSettingsID["StateMachines"][sid]["Intervalo"]),
+                    stateDelay   = Convert.ToInt32(GeneralSettingsID["StateMachines"][sid]["Milisegundos"]),
+                    token        = GeneralSettingsID["StateMachines"][sid]["Token"]
                 });
             }
 
